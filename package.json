@@ -20,7 +20,7 @@
     "lint": "eslint ./src --fix &&  stylelint \"src/**/*.css\" --allow-empty-input --fix",
     "gherkin-lint": "yarn gherkin-lint -c ./integration-tests/.gherkin-lintrc ./integration-tests/features",
     "generate-types": "openapi-typescript openapi/spec.yml --output src/types/api.ts",
-    "dev": "NODE_ENV=development rm -rf dist && NODE_OPTIONS=--max-old-space-size=8192 yarn webpack serve --progress",
+    "dev": "rm -rf dist && NODE_ENV=development NODE_OPTIONS=--max-old-space-size=8192 yarn webpack serve --progress",
     "test": "jest",
     "memsource-upload": "./i18n-scripts/memsource-upload.sh",
     "memsource-download": "./i18n-scripts/memsource-download.sh",

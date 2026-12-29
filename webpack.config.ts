@@ -55,6 +55,8 @@ const config: Configuration = {
             loader: 'ts-loader',
             options: {
               configFile: path.resolve(__dirname, 'tsconfig.json'),
+              // Avoid ts-loader's watch-mode module reload path that can hit a stopped Webpack queue.
+              transpileOnly: process.env.NODE_ENV === 'development',
             },
           },
         ],
